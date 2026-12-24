@@ -42,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Container(
                         height: 160,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Colors.indigo.shade400,
                           borderRadius: BorderRadius.all(Radius.circular(12)),
                         ),
                         child: Padding(
@@ -59,11 +59,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                         "Premier League",
                                         style: SockerTextStyle.title.copyWith(
                                           fontSize: 14,
+                                          color: Colors.white
                                         ),
                                       ),
                                       Text(
                                         "Weak 11",
-                                        style: SockerTextStyle.subtitle,
+                                        style: SockerTextStyle.subtitle.copyWith(
+                                            color: Colors.white
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -101,11 +104,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                         "Arsenal Fc",
                                         style: SockerTextStyle.title.copyWith(
                                           fontSize: 14,
+                                            color: Colors.white
                                         ),
                                       ),
                                       Text(
                                         "Home",
-                                        style: SockerTextStyle.subtitle,
+                                        style: SockerTextStyle.subtitle.copyWith(
+                                            color: Colors.white
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -113,7 +119,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                     children: [
                                       Text(
                                         "2 - 1",
-                                        style: SockerTextStyle.title,
+                                        style: SockerTextStyle.title.copyWith(
+                                          fontSize: 20,
+                                            color: Colors.white
+                                        ),
                                       ),
                                       Chip(
                                         padding: EdgeInsets.all(0),
@@ -141,11 +150,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                         "ChelseaFc Fc",
                                         style: SockerTextStyle.title.copyWith(
                                           fontSize: 14,
+                                            color: Colors.white
                                         ),
                                       ),
                                       Text(
                                         "Away",
-                                        style: SockerTextStyle.subtitle,
+                                        style: SockerTextStyle.subtitle.copyWith(
+                                            color: Colors.white
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -159,14 +171,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 Positioned(
-                  top: 240,
+                  top: 260,
                   left: 30,
                   right: 30,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 90.0),
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.indigo,
+                        backgroundColor: Colors.indigo.shade900,
                       ),
                       onPressed: () {},
                       child: Text("Watch Match", style: SockerTextStyle.button),
@@ -186,6 +198,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 Spacer(),
                 TextButton.icon(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 0),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   icon: Icon(Icons.arrow_forward_ios_rounded),
                   iconAlignment: IconAlignment.end,
                   onPressed: () {},
