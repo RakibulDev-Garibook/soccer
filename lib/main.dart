@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:socker/features/home/home_screen.dart';
+import 'common/bottom_nav.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: HomeScreen(),
+      home: const BottomNav(),
     );
   }
 }
