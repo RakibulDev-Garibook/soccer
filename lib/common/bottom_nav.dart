@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../features/home/home_screen.dart';
-import '../features/matches/matches_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/standings/standings_screen.dart';
+import '../features/top_scorers/top_scorers_screen.dart';
 
 class BottomNav extends StatefulWidget {
   const BottomNav({super.key});
@@ -15,7 +16,8 @@ class _BottomNavState extends State<BottomNav> {
 
   final List<Widget> _pages = const [
     HomeScreen(),
-    MatchesScreen(),
+    StandingsScreen(),
+    TopScorersScreen(),
     ProfileScreen(),
   ];
 
@@ -49,9 +51,14 @@ class _BottomNavState extends State<BottomNav> {
             label: "Home",
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.sports_soccer_outlined),
-            activeIcon: Icon(Icons.sports_soccer),
-            label: "Matches",
+            icon: Icon(Icons.leaderboard_outlined),
+            activeIcon: Icon(Icons.leaderboard),
+            label: "Standings",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.emoji_events_outlined),
+            activeIcon: Icon(Icons.emoji_events),
+            label: "Scorers",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),

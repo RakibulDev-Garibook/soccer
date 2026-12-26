@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:socker/common/custom_appbar.dart';
 import 'package:socker/common/socker_text_style.dart';
+import 'package:socker/features/home/match_details_screen.dart';
 import 'package:socker/features/home/widgets/home_list.dart';
+import 'package:socker/features/standings/standings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -180,7 +182,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.indigo.shade900,
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const MatchDetailsScreen(),
+                          ),
+                        );
+                      },
                       child: Text("Watch Match", style: SockerTextStyle.button),
                     ),
                   ),
@@ -205,7 +214,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   icon: Icon(Icons.arrow_forward_ios_rounded),
                   iconAlignment: IconAlignment.end,
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const StandingsScreen(
+                          showBackButton: true,
+                        ),
+                      ),
+                    );
+                  },
                   label: Text(
                     "See More",
                     style: SockerTextStyle.button.copyWith(
@@ -228,15 +246,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 18.0),
                   child: Column(
                     children: [
-                      MatchItem(
-                        homeTeam: 'Aston Villa',
-                        awayTeam: 'Crystal Palace',
-                        homeLogo: 'assets/astonVillaFc.png',
-                        awayLogo: 'assets/crystalPlaceFc.png',
-                        homeScore: 0,
-                        awayScore: 0,
-                        matchTime: "12'",
-                        week: 11,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const MatchDetailsScreen(
+                                homeTeam: 'Aston Villa',
+                                awayTeam: 'Crystal Palace',
+                                homeLogo: 'assets/astonVillaFc.png',
+                                awayLogo: 'assets/crystalPlaceFc.png',
+                                homeScore: 0,
+                                awayScore: 0,
+                                matchTime: "12'",
+                                week: 11,
+                              ),
+                            ),
+                          );
+                        },
+                        child: MatchItem(
+                          homeTeam: 'Aston Villa',
+                          awayTeam: 'Crystal Palace',
+                          homeLogo: 'assets/astonVillaFc.png',
+                          awayLogo: 'assets/crystalPlaceFc.png',
+                          homeScore: 0,
+                          awayScore: 0,
+                          matchTime: "12'",
+                          week: 11,
+                        ),
                       ),
                       Divider(
                         height: 1,
@@ -258,15 +295,34 @@ class _HomeScreenState extends State<HomeScreen> {
                         thickness: 0.5,
                         color: Colors.grey.shade400,
                       ),
-                      MatchItem(
-                        homeTeam: 'Aston Villa',
-                        awayTeam: 'Crystal Palace',
-                        homeLogo: 'assets/astonVillaFc.png',
-                        awayLogo: 'assets/crystalPlaceFc.png',
-                        homeScore: 0,
-                        awayScore: 0,
-                        matchTime: "12'",
-                        week: 11,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const MatchDetailsScreen(
+                                homeTeam: 'Aston Villa',
+                                awayTeam: 'Crystal Palace',
+                                homeLogo: 'assets/astonVillaFc.png',
+                                awayLogo: 'assets/crystalPlaceFc.png',
+                                homeScore: 0,
+                                awayScore: 0,
+                                matchTime: "12'",
+                                week: 11,
+                              ),
+                            ),
+                          );
+                        },
+                        child: MatchItem(
+                          homeTeam: 'Aston Villa',
+                          awayTeam: 'Crystal Palace',
+                          homeLogo: 'assets/astonVillaFc.png',
+                          awayLogo: 'assets/crystalPlaceFc.png',
+                          homeScore: 0,
+                          awayScore: 0,
+                          matchTime: "12'",
+                          week: 11,
+                        ),
                       ),
                     ],
                   ),
