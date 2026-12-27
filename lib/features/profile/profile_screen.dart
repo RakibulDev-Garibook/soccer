@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:socker/common/custom_appbar.dart';
 import 'package:socker/common/socker_text_style.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -25,10 +24,38 @@ class ProfileScreen extends StatelessWidget {
           SizedBox(
             height: 130,
             width: double.infinity,
-            child: SvgPicture.asset(
-              'assets/bg_banner.svg',
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SvgPicture.asset(
+                  'assets/bg_banner.svg',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                ),
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Profile Data',
+                              style: SockerTextStyle.title.copyWith(
+                                color: Colors.white,
+                                fontSize: 22,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
@@ -105,6 +132,7 @@ class ProfileScreen extends StatelessWidget {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
+                        iconAlignment: IconAlignment.end,
                         foregroundColor: Colors.redAccent,
                         side: const BorderSide(color: Colors.redAccent),
                         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -153,10 +181,7 @@ class _InfoRow extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: Colors.indigo.shade900),
           const SizedBox(width: 12),
-          Text(
-            label,
-            style: SockerTextStyle.title.copyWith(fontSize: 13),
-          ),
+          Text(label, style: SockerTextStyle.title.copyWith(fontSize: 13)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

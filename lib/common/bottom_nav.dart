@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
-import '../features/home/home_screen.dart';
+import '../features/home/views/home_screen.dart';
 import '../features/profile/profile_screen.dart';
-import '../features/standings/standings_screen.dart';
-import '../features/top_scorers/top_scorers_screen.dart';
+import '../features/standings/views/standings_screen.dart';
+import '../features/top_scorers/views/top_scorers_screen.dart';
 
 class BottomNav extends StatefulWidget {
-  const BottomNav({super.key});
+  const BottomNav({super.key, this.initialIndex = 0});
+  final int initialIndex;
 
   @override
   State<BottomNav> createState() => _BottomNavState();
 }
 
 class _BottomNavState extends State<BottomNav> {
-  int _currentIndex = 0;
+  late int _currentIndex = widget.initialIndex;
+
+  void switchTab(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
 
   final List<Widget> _pages = const [
     HomeScreen(),
@@ -28,7 +35,6 @@ class _BottomNavState extends State<BottomNav> {
         index: _currentIndex,
         children: _pages,
       ),
-
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -70,3 +76,6 @@ class _BottomNavState extends State<BottomNav> {
     );
   }
 }
+
+
+
