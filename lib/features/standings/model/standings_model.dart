@@ -85,7 +85,7 @@ class StandingsData {
     final responseList = (json['response'] as List<dynamic>?) ?? const [];
     if (responseList.isEmpty) {
       return const StandingsData(
-        leagueName: 'Premier League',
+        leagueName: 'Football',
         season: 2026,
         entries: [],
       );
@@ -105,7 +105,7 @@ class StandingsData {
         .toList();
 
     return StandingsData(
-      leagueName: (leagueJson['name'] as String?) ?? 'Premier League',
+      leagueName: (leagueJson['name'] as String?) ?? 'Football',
       season: (leagueJson['season'] as num?)?.toInt() ?? 2026,
       entries: entries,
     );

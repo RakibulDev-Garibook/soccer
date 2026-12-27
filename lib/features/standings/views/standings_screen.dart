@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:socker/common/socker_text_style.dart';
+import 'package:socker/features/home/provider/home_provider.dart';
 import 'package:socker/features/standings/model/standings_model.dart';
 import 'package:socker/features/standings/provider/standings_provider.dart';
 import 'package:socker/features/standings/views/widgets/standings_row.dart';
@@ -30,9 +31,10 @@ class _StandingsScreenState extends ConsumerState<StandingsScreen> {
   @override
   Widget build(BuildContext context) {
     final standingsAsync = ref.watch(standingsProvider);
+    final activeLeague = ref.watch(activeLeagueProvider);
     final subtitle = standingsAsync.asData != null
         ? '${standingsAsync.asData!.value.data.leagueName} • Season ${standingsAsync.asData!.value.data.season}'
-        : 'Premier League • Season 2026';
+        : '${activeLeague.leagueName} • Season ${activeLeague.season}';
 
     return Scaffold(
       backgroundColor: Colors.white,

@@ -1,7 +1,9 @@
 class FixtureModel {
   const FixtureModel({
     required this.id,
+    required this.leagueId,
     required this.leagueName,
+    required this.season,
     required this.round,
     required this.homeTeam,
     required this.awayTeam,
@@ -15,7 +17,9 @@ class FixtureModel {
   });
 
   final int id;
+  final int leagueId;
   final String leagueName;
+  final int season;
   final String round;
   final String homeTeam;
   final String awayTeam;
@@ -82,7 +86,9 @@ class FixtureModel {
 
     return FixtureModel(
       id: (fixtureJson['id'] as num?)?.toInt() ?? 0,
+      leagueId: (leagueJson['id'] as num?)?.toInt() ?? 0,
       leagueName: (leagueJson['name'] as String?) ?? 'Football',
+      season: (leagueJson['season'] as num?)?.toInt() ?? 2026,
       round: (leagueJson['round'] as String?) ?? '',
       homeTeam: (homeJson['name'] as String?) ?? 'Home',
       awayTeam: (awayJson['name'] as String?) ?? 'Away',

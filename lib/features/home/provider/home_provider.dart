@@ -13,6 +13,23 @@ final homeRepositoryProvider = Provider<HomeRepository>((ref) {
   );
 });
 
+final activeLeagueProvider =
+    Provider<({int leagueId, String leagueName, int season})>((ref) {
+      final featured = ref.watch(homeFixturesProvider).asData?.value.featuredFixture;
+      if (featured != null && featured.leagueId > 0) {
+        return (
+          leagueId: featured.leagueId,
+          leagueName: featured.leagueName,
+          season: featured.season,
+        );
+      }
+      return (
+        leagueId: ApiConfig.defaultLeagueId,
+        leagueName: 'Football',
+        season: ApiConfig.defaultSeason,
+      );
+    });
+
 final homeFixturesProvider = FutureProvider<HomeState>((ref) async {
   final repo = ref.watch(homeRepositoryProvider);
   final cache = ref.watch(apiCacheServiceProvider);

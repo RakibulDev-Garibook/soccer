@@ -15,7 +15,7 @@ class HomeMatchListItem extends StatelessWidget {
     this.matchTime,
     this.kickoff,
     this.isLive = false,
-    this.league = 'Premier League',
+    required this.league,
   });
 
   final String homeTeam;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../features/home/views/home_screen.dart';
-import '../features/profile/profile_screen.dart';
+import '../features/profile/views/profile_screen.dart';
 import '../features/standings/views/standings_screen.dart';
 import '../features/top_scorers/views/top_scorers_screen.dart';
 

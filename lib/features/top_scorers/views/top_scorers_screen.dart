@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:socker/common/socker_text_style.dart';
+import 'package:socker/features/home/provider/home_provider.dart';
 import 'package:socker/features/top_scorers/model/top_scorers_model.dart';
 import 'package:socker/features/top_scorers/provider/top_scorers_provider.dart';
 import 'package:socker/features/top_scorers/views/widgets/top_scorers_player_profile_sheet.dart';
@@ -32,6 +33,7 @@ class _TopScorersScreenState extends ConsumerState<TopScorersScreen> {
   @override
   Widget build(BuildContext context) {
     final scorersAsync = ref.watch(topScorersProvider);
+    final activeLeague = ref.watch(activeLeagueProvider);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -66,7 +68,7 @@ class _TopScorersScreenState extends ConsumerState<TopScorersScreen> {
                               ),
                             ),
                             Text(
-                              'Premier League • Season 2026',
+                              '${activeLeague.leagueName} • Season ${activeLeague.season}',
                               style: SockerTextStyle.subtitle.copyWith(
                                 color: Colors.white70,
                                 fontSize: 11,
