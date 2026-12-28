@@ -1,13 +1,14 @@
 import 'package:socker/features/top_scorers/model/top_scorers_model.dart';
 
 class TopScorersState {
+  final List<ScorerEntry> scorers;
+  final DateTime? lastUpdatedAt;
+
   const TopScorersState({
     required this.scorers,
     this.lastUpdatedAt,
   });
 
-  final List<ScorerEntry> scorers;
-  final DateTime? lastUpdatedAt;
 
   List<ScorerEntry> sortedScorers(int selectedTab) {
     final list = List<ScorerEntry>.from(scorers);

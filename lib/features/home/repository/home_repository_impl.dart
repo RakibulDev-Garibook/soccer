@@ -9,13 +9,16 @@ import 'package:socker/features/home/model/home_model.dart';
 import 'package:socker/features/home/repository/home_repository.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
+
+  final Dio _dio;
+  final ApiCacheService _cache;
+
   HomeRepositoryImpl({
     required this._dio,
     required this._cache,
   });
 
-  final Dio _dio;
-  final ApiCacheService _cache;
+
 
   String _cacheKey({required String date, required bool liveOnly}) {
     return liveOnly ? 'fixtures_live_all' : 'fixtures_date_$date';

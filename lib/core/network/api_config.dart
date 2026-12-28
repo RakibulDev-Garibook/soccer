@@ -8,7 +8,7 @@ class ApiConfig {
   static String get apiKey =>
       dotenv.env['API_KEY']?.trim() ?? const String.fromEnvironment('API_KEY');
 
-  static const int defaultLeagueId = 39;
+  static const int defaultLeagueId = 1/*39*/;
   static const int defaultSeason = 2026;
   static const int maxBatchFixtureIds = 20;
 

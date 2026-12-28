@@ -1,13 +1,14 @@
 import 'package:socker/features/standings/model/standings_model.dart';
 
 class StandingsState {
+  final StandingsData data;
+  final DateTime? lastUpdatedAt;
+
   const StandingsState({
     required this.data,
     this.lastUpdatedAt,
   });
 
-  final StandingsData data;
-  final DateTime? lastUpdatedAt;
 
   List<StandingEntry> get entries => data.entries;
 

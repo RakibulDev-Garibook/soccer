@@ -1,13 +1,14 @@
 import 'package:socker/features/home/model/home_model.dart';
 
 class HomeState {
+  final List<FixtureModel> fixtures;
+  final DateTime? lastUpdatedAt;
+
   const HomeState({
     required this.fixtures,
     this.lastUpdatedAt,
   });
 
-  final List<FixtureModel> fixtures;
-  final DateTime? lastUpdatedAt;
 
   FixtureModel? get featuredFixture {
     if (fixtures.isEmpty) return null;
