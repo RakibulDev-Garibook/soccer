@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:socker/common/socker_text_style.dart';
 import 'package:socker/features/profile/provider/profile_provider.dart';
+import 'package:socker/features/splash/splash_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -199,7 +200,9 @@ class ProfileScreen extends ConsumerWidget {
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=> SplashScreen()));
+                                    },
                                     icon: const Icon(
                                       Icons.logout_rounded,
                                       size: 18,
